@@ -70,6 +70,31 @@ In Google Meet's chat window's text input, use the **/r** or **roll** commands a
 
 You can type any positive integer for the dice "faces". You can use the traditionals **d2, d4, d6, d8, d10, d12, d20, d100** or just funcky stuff like **d37, d23, d145, ETC...**
 
+## Fate/Fudge Dice
+
+The extension also supports **Fate/Fudge dice** notation using `dF` (or lowercase `df`). A Fate die has three equally probable outcomes:
+
+| Face | Value |
+|------|-------|
+| `+`  | +1    |
+| `0`  | 0     |
+| `-`  | -1    |
+
+#### Fate Dice Examples:
+
+    /r 4dF               (rolls four Fate dice and sums the results, typical for Fate RPG)
+
+    /r dF                (rolls one Fate die)
+
+    /r 4df               (rolls four Fate dice, lowercase f also works)
+
+    /r 4dF+3             (rolls four Fate dice, sums the results and adds 3)
+    /r 4dF-2             (rolls four Fate dice, sums the results and subtracts 2)
+
+    /r 2d6 +4dF          (rolls two six-sided dice and four Fate dice, sums all results)
+
+Fate dice support all the same modifiers as standard dice (such as `+`, `-`, `*`, etc.), allowing them to be mixed with traditional dice in the same expression.
+
 ## User Interface
 
 **The user interface can be used in the Google Meet's page itself.** 

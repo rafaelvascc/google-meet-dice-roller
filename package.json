@@ -6,7 +6,8 @@
     "build-ui": "npx webpack --mode production",
     "build-cs": "npx webpack --mode production --config webpack.config.content.scripts.js",
     "build": "npm run build-cs & npm run build-ui",
-    "clear": "rimraf build dist"
+    "clear": "rimraf build dist",
+    "test": "node tests/fate-dice.test.js && node tests/integration.test.js"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "1.2.30",
