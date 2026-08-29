@@ -2,3 +2,11 @@
 /node_modules
 /build
 /dist
+
+# Local QC and agent delivery artifacts
+/QC/
+/FINAL_REPORT.md
+/MANIFEST.md
+/QC_REMEDIATION_*.md
+/QC_REMEDIATION_COMPLETE.txt
+/.bevel/
