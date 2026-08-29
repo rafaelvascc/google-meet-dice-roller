@@ -1,6 +1,6 @@
 export const labelOrNameRegexStr = '[^.\\s+\\-*(){}\\[\\]/\\\\]+';
-export const diceRegexStr = `(?<diceCount>([+-]?(\\d+|\\{${labelOrNameRegexStr}?\\}))?([+-](\\d+|\\{${labelOrNameRegexStr}?\\}))*)(d(?<sides>\\d+)){1}`;
-export const constRegexStr = `(?<=([dhlm])\\d+)(?<constant>(\\(*(?<constOp>[\\*+-])?\\(*(?<constValue>\\-?\\d+|\\-?\\{${labelOrNameRegexStr}?\\})\\)*)+)`;
+export const diceRegexStr = `(?<diceCount>([+-]?(\\d+|\\{${labelOrNameRegexStr}?\\}))?([+-](\\d+|\\{${labelOrNameRegexStr}?\\}))*)(d(?<sides>\\d+|[Ff])){1}`;
+export const constRegexStr = `(?<=([dhlm])(?:\\d+|[Ff]))(?<constant>(\\(*(?<constOp>[\\*+-])?\\(*(?<constValue>\\-?\\d+|\\-?\\{${labelOrNameRegexStr}?\\})\\)*)+)`;
 export const hlRegexStr = `(?<hl>(?<hlOp>[hl])\\(?(?<hlVal>\\-?(\\d+|\\{${labelOrNameRegexStr}?\\}))\\)?)`;
 export const dmRegexStr = `(?<dm>(?<dmOp>[dm])\\(?(?<dmVal>\\-?(\\d+|\\{${labelOrNameRegexStr}?\\}))\\)?)`;
 export const tnRegexStr = `(?<tn>(?<tnOp>[tn])\\(?(?<tnVal>\\-?(\\d+|\\{${labelOrNameRegexStr}?\\}))\\)?)`;

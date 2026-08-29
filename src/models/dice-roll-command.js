@@ -1,4 +1,4 @@
-import { diceCommandRegexNoGlobal } from '../constants/regular-expressions';
+import { diceCommandRegexNoGlobal } from '../constants/regular-expressions.js';
 
 /** @class DiceRollCommand represents a single dice roll command like '5d6+10'. */
 class DiceRollCommand {
@@ -10,6 +10,7 @@ class DiceRollCommand {
         this.subtract = false;
         this.rolls = 1;
         this.sides = 0;
+        this.diceType = 'standard'; // 'standard' or 'fate'
         this.keepLower = 0;
         this.keepHigher = 0;
         this.difficulty = 0;
@@ -25,7 +26,7 @@ class DiceRollCommand {
 
     /**
      * Extracts values from a dice roll command string to this object's properties.
-     * 
+     *
      * @param {String} commandString The dice rolling command token, like '5d6+10'. If null/empty string/undefined, will use the 'commandString' value set in the constructor.
      */
     processCommandString = (commandString) => {
@@ -50,11 +51,18 @@ class DiceRollCommand {
             } = matches.groups;
 
             const intDiceCount = parseInt(diceCount || '1');
-            const intSides = parseInt(sides || '1');
+
+            // Check if this is a Fate die (F or f)
+            if (sides && (sides === 'F' || sides === 'f')) {
+                this.diceType = 'fate';
+                this.sides = 0; // Fate dice have no numeric sides
+            } else {
+                this.diceType = 'standard';
+                this.sides = parseInt(sides || '1');
+            }
 
             this.subtract = intDiceCount < 0;
             this.rolls = intDiceCount < 0 ? intDiceCount * -1 : intDiceCount;
-            this.sides = intSides;
 
             if (constant) {
                 const intConstant = parseInt(constValue);
@@ -106,7 +114,7 @@ class DiceRollCommand {
 
     /**
      * Creates a new instance of DiceRollCommand from a dice roll command string like'5d6+10'.
-     * 
+     *
      * @param {String} commandString The dice rolling command token, like '5d6+10'.
      */
     static fromCommandString = (commandString) => {
